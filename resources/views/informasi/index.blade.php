@@ -21,10 +21,10 @@
         <form action="{{ route('informasi.index') }}" method="GET" class="row g-2 align-items-center">
             <div class="col-md-5">
                 <input type="text"
-                       name="search"
-                       class="form-control"
-                       placeholder="Cari judul atau isi informasi..."
-                       value="{{ $search }}">
+                        name="search"
+                        class="form-control"
+                        placeholder="Cari judul atau isi informasi..."
+                        value="{{ $search }}">
             </div>
 
             @if (session('user_role') === 'admin')
@@ -64,12 +64,12 @@
                         <div class="card h-100 border-0 shadow-sm">
                             @if ($informasi->gambar)
                                 <img src="{{ asset('storage/' . $informasi->gambar) }}"
-                                     class="card-img-top"
-                                     alt="Gambar Informasi"
-                                     style="height: 180px; object-fit: cover;">
+                                    class="card-img-top"
+                                    alt="Gambar Informasi"
+                                    style="height: 180px; object-fit: cover;">
                             @else
                                 <div class="bg-light d-flex align-items-center justify-content-center"
-                                     style="height: 180px;">
+                                    style="height: 180px;">
                                     <i class="bi bi-megaphone fs-1 text-muted"></i>
                                 </div>
                             @endif
@@ -103,21 +103,21 @@
                             <div class="card-footer bg-white border-0">
                                 <div class="d-flex gap-1 flex-wrap">
                                     <a href="{{ route('informasi.show', $informasi->id) }}"
-                                       class="btn btn-sm btn-info text-white">
+                                        class="btn btn-sm btn-info text-white">
                                         <i class="bi bi-eye"></i>
                                         Detail
                                     </a>
 
                                     @if (session('user_role') === 'admin')
                                         <a href="{{ route('informasi.edit', $informasi->id) }}"
-                                           class="btn btn-sm btn-warning">
+                                            class="btn btn-sm btn-warning">
                                             <i class="bi bi-pencil"></i>
                                             Edit
                                         </a>
 
                                         <form action="{{ route('informasi.destroy', $informasi->id) }}"
-                                              method="POST"
-                                              onsubmit="return confirm('Yakin ingin menghapus informasi ini?')">
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus informasi ini?')">
                                             @csrf
                                             @method('DELETE')
 
